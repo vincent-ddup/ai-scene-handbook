@@ -4,9 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI · Scene — 从 0 到 1 掌握 AI 与智能体实战手册</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="通过 6 章交互实验，从结构化提问、知识库搭建到 AI 工作流交付。">
 <style>
   :root {
     --bg: #0C0C0E;
@@ -111,16 +109,6 @@
     cursor: pointer;
     white-space: nowrap;
   }
-  .brand-word {
-    font-family: "Oswald", "Noto Sans SC", sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .brand-dot { width: 7px; height: 7px; background: var(--accent); display: inline-block; }
-  .brand-sub { font-size: 11px; color: var(--muted); border-left: 1px solid var(--border-strong); padding-left: 10px; }
-
   .nav-links { display: flex; align-items: center; gap: 2px; }
   .nav-link {
     border: none; background: transparent; color: var(--muted);
@@ -146,13 +134,6 @@
     font-family: "JetBrains Mono", monospace; font-size: 10px;
     padding: 1px 5px; border: 1px solid var(--border-strong); color: var(--ink-2);
   }
-  .stat-pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 5px 10px; border: 1px solid var(--accent-border); background: var(--accent-soft);
-    color: var(--accent); font-size: 12px; font-weight: 700; cursor: pointer;
-  }
-
-  /* Technical Buttons (Sharp Architectural Radius) */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
     padding: 9px 18px; border: 1px solid var(--border-strong);
@@ -176,16 +157,6 @@
   /* =========================================================
      HERO SPLIT WITH LIVE CINEMATIC TELEMETRY VIEWPORT
      ========================================================= */
-  .hero {
-    padding: 52px 0 48px;
-    border-bottom: 1px solid var(--border);
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.05fr;
-    gap: 44px;
-    align-items: center;
-  }
   .kicker {
     font-family: "JetBrains Mono", monospace;
     font-size: 11.5px;
@@ -195,23 +166,6 @@
     color: var(--accent);
     margin-bottom: 14px;
   }
-  .hero-title {
-    font-family: "Oswald", "Noto Sans SC", sans-serif;
-    font-size: clamp(32px, 3.8vw, 48px);
-    font-weight: 900;
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    margin-bottom: 20px;
-  }
-  .hero-title span { color: var(--accent); }
-  .hero-desc {
-    font-size: 15.5px;
-    color: var(--ink-2);
-    line-height: 1.75;
-    max-width: 500px;
-    margin-bottom: 26px;
-  }
-  .hero-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .track-bar {
     margin-top: 22px;
     display: inline-flex;
@@ -325,19 +279,6 @@
   .step-b.done { background: var(--emerald); }
 
   /* Telemetry Stats Bar */
-  .telemetry-strip {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    border-bottom: 1px solid var(--border);
-  }
-  .tel-cell {
-    padding: 22px 18px;
-    border-right: 1px solid var(--border);
-  }
-  .tel-cell:last-child { border-right: none; }
-  .tel-num { font-family: "Oswald", "JetBrains Mono", sans-serif; font-size: 32px; font-weight: 700; line-height: 1; }
-  .tel-lbl { font-size: 12px; color: var(--muted); margin-top: 6px; }
-
   /* Start from an Intent (Scene.p10node Signature!) */
   .intent-grid {
     display: grid;
@@ -356,16 +297,7 @@
   .intent-desc { font-size: 13px; color: var(--ink-2); margin-top: 6px; line-height: 1.55; }
 
   /* Systematic 3-Stage Learning Path */
-  .stage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .stage-card { background: var(--surface); border: 1px solid var(--border); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-  .stage-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .stage-badge { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; padding: 3px 8px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
-  .stage-title { font-size: 17px; font-weight: 800; line-height: 1.35; margin-top: 6px; }
-  .stage-goal { font-size: 13px; color: var(--ink-2); line-height: 1.65; }
-  .stage-chs { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
-  .stage-ch-pill { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border: 1px solid var(--border); background: var(--bg-2); cursor: pointer; font-size: 12.5px; transition: border-color 0.15s; }
-  .stage-ch-pill:hover { border-color: var(--accent); }
-
   /* Chapter Context & Systematic Framework inside Lesson */
   .chapter-context-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 18px; }
   .ctx-item { background: var(--surface); padding: 12px 15px; }
@@ -487,7 +419,7 @@
   .badge-card { background: var(--surface); border: 1px solid var(--border); padding: 24px 18px; text-align: center; cursor: pointer; transition: border-color 0.15s; }
   .badge-card:hover { border-color: var(--accent); }
   .badge-card.unlocked { border-color: var(--emerald-border); }
-  .badge-card.locked { opacity: 0.55; }
+  .badge-card.locked { opacity: 0.8; }
 
   .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; }
   .modal-bg.open { display: flex; }
@@ -500,10 +432,135 @@
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   @media (max-width: 960px) {
-    .hero-grid, .swatch-grid, .telemetry-strip, .intent-grid, .stage-grid, .chapter-context-bar, .objectives-list, .trouble-row, .syl-ch-row, .tool-row-grid, .bench-grid, .stepper, .cmp-grid, .kpi-grid, .agent-nodes, .badge-wall { grid-template-columns: 1fr; }
-    .tel-cell { border-right: none; border-bottom: 1px solid var(--border); }
-    .brand-sub, .cmd-btn { display: none; }
+    .swatch-grid, .intent-grid, .chapter-context-bar, .objectives-list, .trouble-row, .syl-ch-row, .tool-row-grid, .bench-grid, .stepper, .cmp-grid, .kpi-grid, .agent-nodes, .badge-wall { grid-template-columns: 1fr; }
+
   }
+/* Field guide. Keep artwork and controls on the same baseline. */
+:root {--bg:#151516;--surface:#202023;--muted:#aaa9ad;--border:#ffffff24;--accent:#ff6633;--signal:#ff703f;--grid:#ffffff17}
+:root[data-theme=light]{--bg:#faf9f5;--surface:#fffefa;--ink:#1c1d1b;--ink-2:#474744;--muted:#696963;--accent:#ce4214;--border:#201e1924;--border-strong:#201e193f;--signal:#f15320;--grid:#42311c22;--emerald:#077758}
+body,.condensed,.sec-h2,button{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+button{color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.topbar{height:70px}
+.brand{background:none;border:0;font:bold 24px Arial;letter-spacing:-1px;gap:9px}
+.top-inner,.wrap{max-width:1264px;padding-inline:42px}
+.top-inner{gap:64px}
+.nav-links{gap:14px;height:100%}
+.nav-link{font-size:14px;height:100%;color:var(--ink-2)}
+.nav-link.active:after{height:3px;background:var(--signal)}
+.top-right{margin-left:auto;gap:16px}
+.cmd-btn,.btn,kbd,.track-bar,.quiz-opt,.var-input,.note-area,.prompt-editor{border-radius:7px}
+.cmd-btn{width:197px;height:36px;background:transparent;font-size:13px}
+kbd{margin-left:auto;border-radius:4px}
+#btn-theme{border:none;background:none}
+#btn-theme svg{width:20px;height:20px}
+.atlas{position:relative;border-bottom:1px solid var(--border);overflow:clip;background:radial-gradient(var(--grid) .8px,transparent 1px) 0 0/16px 16px}
+.atlas>.wrap{position:relative}
+.landscape{position:absolute;width:min(89%, max(72%, 50vw + 258px));left:35%;bottom:0;height:100%}
+#terrain{width:100%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 22%),linear-gradient(transparent 0%,#000 25%);mask-composite:intersect}
+.marker{position:absolute;transform:translate(-50%,calc(-100% - 34px));font:600 12px monospace;background:var(--ink);color:var(--bg);border:0;border-radius:5px;width:34px;height:23px}
+.marker:hover,.marker:focus-visible{background:var(--signal);color:white}
+.marker:before,.marker:after{content:"";position:absolute;top:100%;height:34px;left:50%;width:1px;background:var(--ink)}
+.marker:after{top:calc(100% + 30px);width:9px;height:9px;border-radius:50%;transform:translateX(-4px);box-shadow:0 0 0 3px var(--bg)}
+.intro{position:relative;padding:51px 0 49px;width:fit-content}
+.edition,.index{font:600 12px ui-monospace,Menlo,monospace;color:var(--accent);letter-spacing:1.3px}
+.edition{display:flex;align-items:center}
+.edition:before{content:'';width:28px;height:2px;background:var(--signal);margin-right:12px}
+.intro h1{font-size:clamp(56px,5.1vw,74px);letter-spacing:-.045em;line-height:1.1;margin:21px 0 16px;font-weight:800}
+.intro h1 span{color:var(--signal)}
+.intro p{color:var(--ink-2);font-size:17px}
+.facts,.actions,.courseHead,.filters,.filters button,.progress,.duration{display:flex;align-items:center}
+.facts{font-size:14px;gap:8px;margin:18px 0 27px;color:var(--ink-2)}
+.facts svg:not(:first-child){margin-left:14px}
+.actions{gap:12px}
+.actions .btn{height:46px;font-size:15px;gap:10px;padding-inline:22px}
+.actions .btn.accent{background:#ec4d19;border-color:transparent;gap:20px}
+.actions .btn.accent:hover{background:#c13d12}
+.actions .icon{width:18px;height:18px}
+.course{padding-block:38px 52px;scroll-margin-top:70px}
+.courseHead{justify-content:space-between}
+#page-home h2{font-size:28px;letter-spacing:-.03em}
+.progress{font-size:13px;gap:12px;color:var(--ink-2)}
+progress{width:124px;height:6px;border:0;background:var(--border);border-radius:8px;overflow:hidden}
+progress::-webkit-progress-bar{background:transparent}
+progress::-webkit-progress-value{background:var(--signal)}
+.filters{margin:18px 0 22px;gap:6px}
+.filters button,.save,.entry{background:none;border:none}
+.filters button{padding:8px 16px;font-size:14px;gap:6px;border-radius:6px;color:var(--ink-2)}
+.filters button:hover{background:var(--accent-soft)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filters button:last-child{margin-left:auto;border:1px solid var(--border)}
+.chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.chapter,.panel,.badge-card,.modal-card,.cmd-box,.intent-card,.bench-panel,.stepper,.swatch-card,.profile-banner,.syl-ch-row{border-radius:12px;overflow:hidden}
+.chapter{position:relative;border:1px solid var(--border);background:var(--surface);transition:.2s}
+.chapter:hover{border-color:var(--accent-border);transform:translateY(-2px)}
+.entry{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;height:100%;padding:25px;position:relative}
+.entry:focus-visible{outline-offset:-4px}
+.figure{position:absolute;right:24px;top:48px;width:80px;color:var(--signal)}
+.entry strong{font-size:21px;margin:28px 0 18px}
+.summary{line-height:1.75;font-size:14px;color:var(--muted);margin-bottom:20px}
+.duration{margin-top:auto;padding-top:15px;border-top:1px solid var(--border);width:100%;color:var(--muted);font-size:13px}
+.duration b{margin-left:auto;color:var(--ink)}
+.entry:hover b,.save:hover,.save[aria-pressed=true]{color:var(--accent)}
+.save{position:absolute;top:9px;right:11px;width:44px;height:44px;color:var(--muted)}
+.save svg{width:19px;height:19px}
+.empty{grid-column:1/-1;padding:36px;background:var(--surface);text-align:center}
+.sec-block{padding:38px 0;border-top:1px solid var(--border);border-bottom:none}
+.cmd-item.selected{background:var(--accent-soft)}
+#preview{margin:auto;width:min(590px,95vw);border:0;border-radius:16px;background:#070709;color:#fafafa}
+#preview::backdrop{background:#0009}
+.dismiss{position:absolute;right:0;top:0;z-index:1;border:0;background:none;font-size:24px;width:40px;height:40px}
+.vp-hud-top{padding-right:46px}
+.vp-canvas-wrap{padding:20px}
+.vp-hud-bottom,.vp-hud-bottom>div{flex-wrap:wrap}
+.player-wrap,.panel,.panel *,.cmd-box input,.badge-wall>*{min-width:0;overflow-wrap:anywhere}
+.panel{line-height:1.75}
+.modal-card{max-height:90vh;overflow:auto}
+@media(max-width:1100px){
+ .top-inner{gap:24px}.chapters{grid-template-columns:repeat(2,1fr)}.landscape{left:36%;width:68%}
+}
+@media(max-width:960px){
+ .wrap,.top-inner{padding-inline:24px}.cmd-btn{display:flex;width:36px;border:0;justify-content:center}.cmd-btn span,.cmd-btn kbd{display:none}
+ .nav-links,.top-right{gap:3px}.intro p{max-width:300px}.landscape{left:38%;width:72%;height:85%}
+ .stepper{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:740px){
+ .topbar{height:60px}.wrap,.top-inner{padding-inline:18px}.top-inner{gap:12px}.brand{font-size:19px;gap:5px}.brand svg{width:26px}
+ .nav-link{font-size:13px;padding-inline:5px}.nav-link.active:after{left:5px;right:5px}
+ .intro{padding:32px 0 0}.intro h1{font-size:46px;margin:15px 0 10px}.intro p{font-size:15px;max-width:none}.edition{font-size:10px}
+ .facts{margin:12px 0 20px;font-size:13px}.actions .btn{height:42px;font-size:14px;padding-inline:16px}
+ .landscape{position:relative;left:auto;width:120%;height:auto;aspect-ratio:2.35;margin:0 -10% 0}
+ .atlas>.wrap{display:flex;flex-direction:column-reverse}
+ .marker{transform:translate(-50%,calc(-100% - 15px));font-size:10px;width:27px;height:19px}.marker:before{height:15px}.marker:after{top:calc(100% + 11px)}
+ .course{padding-block:24px}.progress{gap:7px;font-size:12px}progress{width:66px}#page-home h2{font-size:23px}
+ .filters{gap:3px;margin:14px 0;justify-content:space-between}.filters button{font-size:12px;padding:8px 5px;white-space:nowrap}.filters button:last-child{margin:0}.filters svg{display:none}
+ .chapters{grid-template-columns:1fr;gap:12px}.entry{padding:22px}.entry strong{font-size:19px}
+ .panel,.modal-card{padding:16px}.step-tab{padding:10px 6px}.step-name{font-size:13px}.step-kicker{font-size:10px}
+ .page [style*="display:flex"],.profile-banner,.diag-bar{flex-wrap:wrap;gap:8px}
+ .btn{white-space:normal;padding:10px 12px}.var-grid{grid-template-columns:1fr}.page{overflow-wrap:anywhere}
+ .vp-hud-top span:last-child{display:none}.vp-canvas-wrap{height:auto;min-height:310px}
+}
+@media(max-width:470px){
+ .top-inner{gap:4px;padding-inline:10px}.nav-link:first-child{display:none}.nav-links{margin:auto}.top-right{margin:0}.nav-link{font-size:12px}
+}
+@media(max-width:370px){.filters{flex-wrap:wrap}.brand{font-size:16px}.top-inner{padding-inline:4px}.figure{width:60px;right:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+
+.quiz-opt{width:100%;text-align:left;line-height:1.6}
+#profile-banner svg{max-width:100%}
+#preview .vp-canvas-wrap{color:#eee}
+#diag-tip{font-size:13px;color:var(--ink-2);margin-top:10px}
+@media(max-width:740px){
+ #profile-banner{grid-template-columns:1fr!important}
+ .marker{min-width:32px;height:24px}
+ .lab-pills>span{flex-wrap:wrap}
+ .page .step-kicker{gap:0}
+ .panel input:not([type=checkbox]),textarea{font-size:16px!important}
+}
+@media(min-width:741px) and (max-width:840px){.landscape{left:42%}}
+@media(min-width:1101px) and (max-width:1190px){.figure{width:66px;right:12px}.entry strong{font-size:19px}}
+@media(min-width:1740px){#terrain{mask-image:linear-gradient(90deg,transparent,#000 22%,#000 83%,transparent)}}
 </style>
 </head>
 <body>
@@ -511,24 +568,16 @@
 <!-- MINIMAL TECHNICAL TOPBAR -->
 <header class="topbar">
   <div class="top-inner">
-    <div class="brand" onclick="goPage('home')">
-      <span class="brand-word">AI<span class="brand-dot" style="margin:0 4px;"></span>SCENE</span>
-      <span class="brand-sub mono">AI &amp; AGENT 实战手册</span>
-    </div>
-
+    <button class="brand" onclick="goPage('home')" aria-label="AI Scene 首页"><svg width="36" height="34" viewBox="0 0 36 34" fill="#fa5726"><path d="M0 29 14 4h7L7 29zm11 0L23 8l4 7-8 14zm12 0 6-10 6 10z"/></svg>AI Scene</button>
     <nav class="nav-links" aria-label="主导航">
-      <button class="nav-link active" id="nav-home" onclick="goPage('home')">手册首页</button>
-      <button class="nav-link" id="nav-syllabus" onclick="goPage('syllabus')">六章大纲</button>
-      <button class="nav-link" id="nav-badges" onclick="goPage('badges')">勋章与证书</button>
+      <button class="nav-link active" id="nav-home" onclick="goPage('home')">首页</button>
+      <button class="nav-link" id="nav-syllabus" onclick="goPage('syllabus')">课程大纲</button>
+      <button class="nav-link" id="nav-badges" onclick="goPage('badges')">我的成就</button>
     </nav>
 
     <div class="top-right">
-      <button class="cmd-btn" onclick="openCmd()">
-        <span>搜索章节、意图或技巧</span>
-        <kbd>⌘K</kbd>
-      </button>
-      <button class="stat-pill mono" onclick="goPage('badges')" title="查看勋章与能力证书">
-        <span id="nav-badge-cnt">0</span> / 6 勋章
+      <button class="cmd-btn" aria-label="搜索课程" onclick="openCmd()">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索课程</span><kbd>⌘ K</kbd>
       </button>
       <button class="btn icon-btn" id="btn-theme" onclick="toggleTheme()" title="切换暗色电影感 / 浅色画廊纸张"></button>
     </div>
@@ -539,28 +588,35 @@
      PAGE 1: SCENE.P10NODE-INSPIRED HANDBOOK HOME
      ========================================================= -->
 <div class="page active" id="page-home">
-  <!-- HERO WITH LIVE INTERACTIVE TELEMETRY VIEWPORT -->
-  <section class="hero">
+  <section class="atlas">
     <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <div class="kicker">A HANDBOOK OF AI &amp; AGENT CRAFT</div>
-          <h1 class="hero-title">看懂 AI 的思考方式，<br><span>让它真正替你干活</span></h1>
-          <p class="hero-desc">提示词、上下文窗口、联网搜索、深度思考、RAG 知识库与工作流都不是玄学，每一个选择都有清晰原理。全站 6 章均配备交互模拟、可下载真实脱敏素材与排障验证，零代码跑通全部实战。</p>
-          <div class="hero-actions">
-            <button class="btn accent" onclick="goPage('syllabus')">探索 6 章色卡大纲 →</button>
-            <button class="btn" id="home-resume-btn" onclick="continueLearning()">开始第 1 章实验</button>
-          </div>
-          <div class="track-bar">
-            <button class="track-opt active" id="p-a" onclick="setTrack('a')">完全零基础轨道</button>
-            <button class="track-opt" id="p-b" onclick="setTrack('b')">豆包进阶轨道</button>
-          </div>
+      <div class="landscape" aria-label="学习路线"><canvas id="terrain" aria-hidden="true"></canvas></div>
+      <div class="intro">
+        <div class="edition">AI SCENE &nbsp; / &nbsp; FIELD GUIDE &nbsp; 01</div>
+        <h1>AI 与智能体<br>实战手册<span>.</span></h1>
+        <p>从写好第一个提示词，到搭建能落地的智能体。</p>
+        <div class="facts">
+          <svg class="icon" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>3 个阶段
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>6 章实战
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>约 2 小时
         </div>
-
-        <!-- LIVE INTERACTIVE VIEWPORT -->
-        <div class="viewport-frame">
+        <div class="actions">
+          <button class="btn accent" onclick="continueLearning()"><span id="home-resume-btn">开始学习</span><svg class="icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+          <button class="btn" onclick="showPreview()"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></svg>实验预览</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap course" id="course">
+    <div class="courseHead"><h2>学习路径</h2><div class="progress">学习进度 <progress aria-label="学习进度" max="18" value="0"></progress><b id="home-prog-pct"></b></div></div>
+    <div class="filters" id="filters"></div>
+    <div class="chapters" id="chapters"></div>
+  </section>
+  <dialog id="preview" aria-label="实验预览">
+    <button class="dismiss" onclick="this.closest('dialog').close()" aria-label="关闭预览">×</button>
+    <div class="viewport-frame">
           <div class="vp-hud-top mono">
-            <span class="vp-rec"><span class="vp-rec-dot"></span>LIVE SIM</span>
+            <span class="vp-rec"><span class="vp-rec-dot"></span>模拟演示</span>
             <span id="vp-telemetry">TOKEN · CONF 94% · TEMP 0.2</span>
           </div>
           <div class="vp-canvas-wrap" id="vp-stage">
@@ -574,63 +630,20 @@
               <span id="vp-name" style="font-family:inherit;font-weight:700;">Token 概率接龙</span>
             </div>
             <div style="display:flex;gap:8px;">
-              <button class="vp-next" onclick="openChapter(vpCur, 0)">进入本章实验</button>
-              <button class="vp-next" onclick="nextVpDemo()">Next demo ›</button>
+              <button class="vp-next" onclick="document.getElementById('preview').close();openChapter(vpCur, 0)">进入本章实验</button>
+              <button class="vp-next" onclick="nextVpDemo()">下一个 →</button>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- TELEMETRY METRICS STRIP -->
-  <div class="wrap">
-    <div class="telemetry-strip">
-      <div class="tel-cell"><div class="tel-num">06</div><div class="tel-lbl">系统实战章节</div></div>
-      <div class="tel-cell"><div class="tel-num">18</div><div class="tel-lbl">学练验细粒度步骤</div></div>
-      <div class="tel-cell"><div class="tel-num">06</div><div class="tel-lbl">可下载真实脱敏素材</div></div>
-      <div class="tel-cell"><div class="tel-num">12</div><div class="tel-lbl">原理与排障验证题</div></div>
-      <div class="tel-cell"><div class="tel-num" style="color:var(--accent);" id="home-prog-pct">0%</div><div class="tel-lbl">当前个人总进度</div></div>
-    </div>
-  </div>
-
-  <!-- SYSTEMATIC 3-STAGE CURRICULUM ROADMAP -->
-  <section class="sec-block">
-    <div class="wrap">
-      <div class="sec-header">
-        <div>
-          <div class="kicker">SYSTEMATIC CURRICULUM · 三阶段递进式学习体系</div>
-          <h2 class="sec-h2">从底层认知到工程化落地：三阶段系统掌握 AI 与智能体</h2>
-        </div>
-        <p class="sec-note">不再学零散的技巧口诀。全课程按「底层原理与控场 → 外部连接与知识增强 → 流水线编排与商业交付」三阶段递进，每章都衔接前一章能力并解锁下一阶段实战。</p>
-      </div>
-      <div class="stage-grid" id="home-stage-grid"></div>
-    </div>
-  </section>
-
-  <!-- COLORCHECKER TEST CHART (6 CHAPTERS) -->
-  <section class="sec-block">
-    <div class="wrap">
-      <div class="sec-header">
-        <div>
-          <div class="kicker">TEST CHART · 六章核心能力模块矩阵</div>
-          <h2 class="sec-h2">6 个递进模块，每个模块包含「原理 → 实操 → 排障验证」闭环</h2>
-        </div>
-        <p class="sec-note">点击任意章节进入系统学习：先理解底层机制与常见误区，再下载真实脱敏素材真机跑通，最后通过排障测验解锁能力勋章。</p>
-      </div>
-      <div class="swatch-grid" id="home-swatch-grid"></div>
-    </div>
-  </section>
-
+  </dialog>
   <!-- START FROM AN INTENT (SCENE.P10NODE SIGNATURE!) -->
   <section class="sec-block">
     <div class="wrap">
       <div class="sec-header">
         <div>
-          <div class="kicker">WORKPLACE APPLICATION · 高频工作场景与体系章节映射</div>
-          <h2 class="sec-h2">带着真实工作问题，直达对应阶段的系统训练</h2>
+          <h2>按工作场景练习</h2>
         </div>
-        <p class="sec-note">每个职场场景背后都对应具体的底层原理与标准化流程。点击下方场景，直接切入对应章节的实操台。</p>
       </div>
       <div class="intent-grid" id="intent-grid"></div>
     </div>
@@ -641,12 +654,9 @@
     <div class="wrap">
       <div class="sec-header">
         <div>
-          <div class="kicker">VERIFIED TOOLKIT &amp; GLOBAL BENCHMARKS</div>
-          <h2 class="sec-h2">4 款国内直连真实工具 · 融合 3 大国际标杆课程框架</h2>
+          <h2>工具与延伸阅读</h2>
         </div>
-        <p class="sec-note">全部外链与对标数据均来自官方公开页面，点击可直达核验，零编造。</p>
       </div>
-
       <div class="tool-row-grid" style="margin-bottom:24px;">
         <div class="tool-panel">
           <div style="display:flex;justify-content:space-between;align-items:center;"><a href="https://www.doubao.com" target="_blank" rel="noopener noreferrer" style="font-weight:800;font-size:15.5px;color:var(--ink);text-decoration:none;">豆包 · doubao.com ↗</a><span class="mono" style="font-size:11px;color:var(--accent);">日常沟通与整理</span></div>
@@ -765,7 +775,7 @@
 <div class="modal-bg" id="cmd-modal" onclick="if(event.target===this)closeCmd()">
   <div class="cmd-box">
     <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border);">
-      <input id="cmd-input" style="flex:1;border:none;background:transparent;color:var(--ink);font-family:inherit;font-size:14px;outline:none;" placeholder="输入章节、意图或技巧关键词..." oninput="renderCmdList(this.value)">
+      <input id="cmd-input" style="flex:1;border:none;background:transparent;color:var(--ink);font-family:inherit;font-size:14px;outline:none;" placeholder="搜索章节、工具、技巧或笔记" oninput="renderCmdList(this.value)">
       <kbd>ESC</kbd>
     </div>
     <div id="cmd-list" style="max-height:340px;overflow-y:auto;"></div>
@@ -799,14 +809,14 @@
   <img id="lightbox-img" src="" alt="放大预览" style="max-width:92vw;max-height:86vh;background:#fff;padding:8px;">
 </div>
 
-<div id="toast">已复制</div>
+<div id="toast" role="status">已复制</div>
 
 <script>
 /* =========================================================
    UTILITIES
    ========================================================= */
 function safeGet(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
-function safeSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function safeSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { toast('浏览器存储不可用，本次修改未保存'); } }
 
 let toastTid = null;
 function toast(msg) {
@@ -821,7 +831,7 @@ function copyText(text, okMsg = '已复制到剪贴板') {
     const ta = document.createElement('textarea');
     ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); toast(okMsg); } catch (e) { toast('请手动选中复制'); }
+    try { toast(document.execCommand('copy') ? okMsg : '请手动选中复制'); } catch (e) { toast('请手动选中复制'); }
     document.body.removeChild(ta);
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -903,7 +913,7 @@ const STAGES = [
     code: "STAGE 03",
     title: "第三阶段 · 工程编排与商业交付",
     subtitle: "多节点稳态流水线、安全风控与变现闭环",
-    goal: "用「拆步流水线」解决复杂任务串联翻车（0.85⁵ ≈ 44% → 94%），严守本地脱敏与人在回路红线，最终将技术能力封装为可报价的商业 MVP。",
+    goal: "用「拆步流水线」解决复杂任务串联翻车，严守本地脱敏与人在回路红线，最终将技术能力封装为可报价的商业 MVP。",
     unlock: "学完本阶段：具备企业级 AI 流程改造、安全合规把关与高客单价方案交付的完整闭环能力。",
     chapters: [4, 5]
   }
@@ -1159,10 +1169,10 @@ const CHAPTERS = [
     title: "工作流拆步降错与 10 秒数据脱敏",
     summary: "算清 0.85⁵ ≈ 44% 串联失误账，掌握多节点流水线拆解与本地 Ctrl+H 脱敏安全红线。",
     project: "将含敏感信息的会议稿先脱敏，再拆成「提取 → 排版」两步流水线",
-    solves: "把多步复杂任务成功率从 44% 拉至 94%，牢牢守住企业隐私与决策底线",
+    solves: "分步检查中间结果，定位错误，并在交付前复核敏感信息",
     badgeName: "安全流程大师",
     badgeKnowledge: "串联概率叠加（0.85^5 ≈ 44%）、多节点流水线、10 秒 Ctrl+H 脱敏、人在回路终审",
-    analogy: "一口气干 5 件事全对概率仅 44%；拆成 3 个单一工位节点逐段质检，稳定度飙升到 94%。",
+    analogy: "假设每步独立，5 步各有 85% 的正确率，全对概率约 44%。如果改成 3 个各有 98% 正确率的节点，全对概率约 94%。实际正确率需要用样本测量。",
     boundary: "工作流擅长稳定执行单一工位；但对外报价、法务承诺与资金审批必须由人终审。",
     compareBad: "高危操作：含真实姓名、手机号和底价的原文件直接拖进公网 AI，还一口气塞 4 个任务。",
     compareGood: "专业风控：先本地 Ctrl+H 10 秒替换为「甲方A / [已脱敏]」，再拆成节点 1 提取 → 节点 2 排版，人工终审。",
@@ -1349,10 +1359,10 @@ const VP_DEMOS = [
     </div>`
   },
   {
-    idx: "05/06", name: "工作流拆步 · 从 44% 飙升至 94%", tel: "PIPELINE · 3 NODES · CTRL+H REDACTED",
+    idx: "05/06", name: "工作流拆步 · 独立步骤概率示例", tel: "PIPELINE · 3 NODES · CTRL+H REDACTED",
     html: `<div class="mono" style="font-size:12px;color:#E4E4E7;display:flex;flex-direction:column;gap:10px;">
       <div style="display:flex;justify-content:space-between;"><span>单提示词硬塞 5 步 (0.85⁵)</span><span style="color:#F43F5E;font-weight:700;">44% 易翻车</span></div>
-      <div style="display:flex;justify-content:space-between;"><span>拆成 3 节点专精工作流</span><span style="color:#10B981;font-weight:700;">94% 高稳定</span></div>
+      <div style="display:flex;justify-content:space-between;"><span>拆成 3 节点专精工作流</span><span style="color:#10B981;font-weight:700;">约 94%（假设每步 98%）</span></div>
       <div style="padding:8px 10px;border:1px solid #10B981;color:#10B981;font-size:11.5px;">安全闸门：真名/手机/底价已 Ctrl+H 物理脱敏</div>
     </div>`
   },
@@ -1377,39 +1387,118 @@ function nextVpDemo() { vpCur = (vpCur + 1) % VP_DEMOS.length; renderVp(); }
 /* =========================================================
    RENDER HOME SWATCHES, INTENTS, SYLLABUS
    ========================================================= */
-function renderStageGrid(targetId) {
-  const el = document.getElementById(targetId);
-  if (!el) return;
-  el.innerHTML = STAGES.map(st => {
-    const chObjs = st.chapters.map(id => CHAPTERS[id]);
-    const doneCnt = chObjs.filter(c => !!unlocked[c.id]).length;
-    return `
-      <div class="stage-card">
-        <div>
-          <div class="stage-head">
-            <span class="stage-badge">${st.code}</span>
-            <span class="mono" style="font-size:11px;color:${doneCnt===chObjs.length?'var(--emerald)':'var(--muted)'};font-weight:700;">${doneCnt} / ${chObjs.length} 章已通关</span>
-          </div>
-          <div class="stage-title">${st.title}</div>
-          <div style="font-size:12px;color:var(--accent);font-weight:600;margin-top:3px;">${st.subtitle}</div>
-          <p class="stage-goal" style="margin-top:10px;">${st.goal}</p>
-          <div style="margin-top:10px;padding:9px 11px;background:var(--bg);border:1px solid var(--border);font-size:12px;color:var(--ink-2);line-height:1.55;">
-            <strong style="color:var(--emerald);">阶段能力解锁：</strong>${st.unlock}
-          </div>
-        </div>
-        <div class="stage-chs">
-          ${chObjs.map(c => {
-            const done = !!unlocked[c.id];
-            return `<div class="stage-ch-pill" onclick="openChapter(${c.id}, 0)">
-              <span><strong class="mono" style="color:${c.color};margin-right:6px;">${c.idx}</strong>${c.title}</span>
-              <span class="mono" style="font-size:11px;color:${done?'var(--emerald)':'var(--muted)'};">${done?'✓ 已通关':'进入 →'}</span>
-            </div>`;
-          }).join('')}
-        </div>
-      </div>
-    `;
-  }).join('');
+const escapeText = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let started = safeGet('c_sc_started',getTotalProgress().d>0 || !!lastPos.ch || !!lastPos.step);
+let saved = new Set(safeGet('c_sc_favorites',[])), filterId = 0, cmdIndex = 0;
+const stages = ['全部章节','基础入门','进阶应用','实战交付','我的收藏'];
+const lessons = [
+ ['结构化提问','用五要素写出清晰指令，把群聊记录整理成一封项目邮件。'],
+ ['上下文与长文档','理解上下文窗口的限制，从长合同中提取关键条款。'],
+ ['联网搜索与深度思考','根据任务选择搜索或推理，核实来源并修正排班方案。'],
+ ['知识库与智能体','让客服智能体检索业务手册，在证据不足时转交人工。'],
+ ['工作流与数据脱敏','将会议纪要拆成提取和排版两步，先处理敏感信息。'],
+ ['AI 服务设计与报价','估算项目工时与收益，设计可交付的最小服务方案。']
+];
+function showPreview(){document.getElementById('preview').showModal()}
+function recordPage(){
+  const hash = activePage==='lesson' ? '#lesson/'+(curCh+1)+'/'+(curStep+1) : '#'+activePage;
+  if(location.hash!==hash) history.pushState(null,'',hash);
+  document.title=(activePage==='lesson'?lessons[curCh][0]:{home:'AI 与智能体实战手册',syllabus:'课程大纲',badges:'我的成就'}[activePage])+' · AI Scene';
 }
+function restorePage(){
+  document.querySelectorAll('.modal-bg.open').forEach(m=>m.classList.remove('open'));
+  document.getElementById('preview').close();
+  const match=location.hash.match(/^#lesson\/([1-6])\/([1-3])$/);
+  if(match) return openChapter(match[1]-1,match[2]-1);
+  if(!['#home','#syllabus','#badges'].includes(location.hash)) history.replaceState(null,'','#home');
+  goPage(location.hash.slice(1));
+}
+window.addEventListener('popstate',restorePage);
+document.getElementById('cmd-input').addEventListener('keydown',e=>{
+  const rows=document.querySelectorAll('.cmd-item');
+  if(!rows.length || e.isComposing) return;
+  if(e.key==='Enter') return rows[cmdIndex].click();
+  if(!['ArrowUp','ArrowDown'].includes(e.key))return;
+  e.preventDefault();
+  rows[cmdIndex].classList.remove('selected');
+  cmdIndex=(cmdIndex+(e.key==='ArrowDown'?1:-1)+rows.length)%rows.length;
+  rows[cmdIndex].classList.add('selected');
+  rows[cmdIndex].scrollIntoView({block:'nearest'});
+});
+function chooseStage(i,scroll=false){
+  filterId=i; renderCourse();
+  if(!scroll) document.querySelector("#filters [aria-pressed=true]").focus({preventScroll:true});
+  if(scroll) document.getElementById('course').scrollIntoView();
+}
+function saveChapter(id){
+  if(saved.has(id))saved.delete(id);else saved.add(id);
+  safeSet('c_sc_favorites',[...saved]); renderCourse();
+  (document.getElementById('save-'+id)||document.querySelector('#filters [aria-pressed=true]')).focus({preventScroll:true});
+}
+function bookmark(on){
+  return `<svg class="icon" viewBox="0 0 24 24"><path fill="${on?'currentColor':'none'}" d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1z"/></svg>`;
+}
+// Each chapter has its own wireframe study.
+function figure(i){
+  let lines='';
+  for(let k=0;k<16;k++){
+    const t=k/15;
+    if(i===0) lines+=`<rect x="${8+39*t}" y="${20-12*t}" width="47" height="47" rx="8" transform="rotate(${-18+34*t} 50 38)"/>`;
+    if(i===1 || i===4)lines+=`<path transform="rotate(${i===4?90*t:0} 50 ${20+36*t})" d="M50 ${2+36*t}l43 18-43 18-43-18Z"/>`;
+    if(i===2) lines+=`<ellipse cx="50" cy="38" rx="35" ry="${2+33*t}" transform="rotate(-38 50 38)"/>`;
+    if(i===3)lines+=`<ellipse cx="50" cy="38" rx="37" ry="16" transform="rotate(${t*174} 50 38)"/>`;
+    if(i===5)lines+=`<path d="M6 ${48+t*24}q24 -64 44 -30T94 ${6+t*32}"/>`;
+  }
+  return `<svg aria-hidden="true" class="figure" viewBox="0 0 100 76" fill="none" stroke="currentColor" stroke-width=".85">${lines}</svg>`;
+}
+function renderCourse(){
+  document.getElementById('filters').innerHTML=stages.map((s,i)=>`<button aria-pressed="${filterId===i}" onclick="chooseStage(${i})">${i===4?bookmark(false):''}${s}</button>`).join('');
+  document.getElementById('chapters').innerHTML=CHAPTERS.filter(c=>filterId===0 || filterId===1+Math.floor(c.id/2) || filterId===4&&saved.has(c.id)).map(c=>{
+    const id=c.id, done=!!unlocked[id], resume=started&&lastPos.ch===id&&!done;
+    const step=resume?lastPos.step:Math.max(0,(stepDone[id]||[]).findIndex(x=>!x));
+    return `<article class="chapter">
+      <button class="entry" onclick="openChapter(${id},${step})">
+        <span class="index">CHAPTER ${c.idx}</span>
+        ${figure(id)}
+        <strong>${lessons[id][0]}</strong>
+        <span class="summary">${lessons[id][1]}</span>
+        <span class="duration">${c.duration}　·　${stages[1+Math.floor(id/2)]}<b>${done?'✓ 已完成':resume?'继续学习 →':'进入章节 →'}</b></span>
+      </button>
+      <button class="save" id="save-${id}" aria-label="收藏${lessons[id][0]}" aria-pressed="${saved.has(id)}" onclick="saveChapter(${id})">${bookmark(saved.has(id))}</button>
+    </article>`;
+  }).join('') || '<div class="empty">还没有收藏。点击章节右上角的书签，即可在这里找到它。 <button class="btn" onclick="chooseStage(0)">浏览全部</button></div>';
+}
+// Project a height field one row at a time. Opaque faces hide the grid behind each ridge.
+const canvas=document.getElementById('terrain');
+const peaks=[[225,52,128,86,21],[436,40,165,94,23],[646,31,200,110,24],[875,52,134,95,25],[525,96,92,158,20],[98,90,60,112,18]];
+function point(x,z){
+  let y=254+z*2.15+10*Math.sin(x/49+z/11)+6*Math.cos(x/33-z/8);
+  for(const [a,b,h,w,d] of peaks)y-=h*Math.exp(-(((x-a+0.85*(z-b))/w)**2+((z-b)/d)**2));
+  return [x,y];
+}
+function drawTerrain(){
+  const ctx=canvas.getContext('2d'), dark=document.documentElement.dataset.theme==='dark';
+  canvas.width=1800;canvas.height=900;ctx.scale(2,2);
+  ctx.fillStyle=dark?'#151516':'#faf9f5';
+  for(let z=0;z<121;z++){
+    const row=new Path2D(), mesh=new Path2D();
+    for(let x=0;x<=900;x+=5){
+      row.lineTo(...point(x,z));
+      if(x%10===0){mesh.moveTo(...point(x,z));mesh.lineTo(...point(x,z+1))}
+    }
+    const face=new Path2D(row);face.lineTo(900,600);face.lineTo(0,600);ctx.fill(face);
+    ctx.strokeStyle=dark?'#ff7744':'#fa5620';
+    ctx.globalAlpha=.8;ctx.lineWidth=.9;ctx.stroke(row);
+    ctx.globalAlpha=.48;ctx.lineWidth=.75;ctx.stroke(mesh);ctx.globalAlpha=1;
+  }
+}
+peaks.slice(0,3).forEach(([x,z],i)=>{
+  const marker=document.createElement('button');
+  marker.className='marker';marker.style.left=x/9+'%';marker.style.top=point(x,z)[1]/4.5+'%';
+  marker.textContent='0'+(i+1); marker.title=stages[i+1];marker.setAttribute('aria-label','查看'+stages[i+1]);
+  marker.onclick=()=>chooseStage(i+1,true);
+  canvas.parentElement.append(marker);
+});
 
 function renderSyllabusRoadmap() {
   const el = document.getElementById('syl-roadmap');
@@ -1501,23 +1590,24 @@ function renderIntents() {
 }
 
 function updateHeaderUI() {
-  const cnt = Object.keys(unlocked).filter(k => unlocked[k]).length;
+
   const prog = getTotalProgress();
-  document.getElementById('nav-badge-cnt').textContent = cnt;
+  document.querySelector('.progress progress').value = prog.d;
   const hp = document.getElementById('home-prog-pct');
   if (hp) hp.textContent = prog.pct + '%';
   const rb = document.getElementById('home-resume-btn');
-  if (rb) rb.textContent = prog.d === 0 ? '开始第 1 章实验' : prog.d >= prog.total ? '已全部通关 · 查看证书' : `继续学习（第 ${lastPos.ch + 1} 章 · ${prog.pct}%）`;
+  if (rb) rb.textContent = prog.d >= prog.total ? '查看证书' : started ? `继续第 ${lastPos.ch+1} 章` : '开始学习';
 }
 
 function goPage(p) {
   activePage = p;
+  recordPage();
   ['home', 'syllabus', 'lesson', 'badges'].forEach(id => document.getElementById('page-' + id).classList.toggle('active', id === p));
   ['home', 'syllabus', 'badges'].forEach(id => {
     const nav = document.getElementById('nav-' + id);
     if (nav) nav.classList.toggle('active', id === p || (p === 'lesson' && id === 'syllabus'));
   });
-  if (p === 'home') { renderStageGrid('home-stage-grid'); renderSwatchCards('home-swatch-grid'); renderIntents(); }
+  if (p === 'home') { renderCourse(); renderIntents(); }
   if (p === 'syllabus') {
     const prog = getTotalProgress();
     document.getElementById('syl-prog-txt').textContent = `${prog.d} / ${prog.total} 步 (${prog.pct}%)`;
@@ -1528,20 +1618,18 @@ function goPage(p) {
   if (p === 'lesson') renderLesson();
   if (p === 'badges') renderBadges();
   updateHeaderUI();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function setTrack(t) {
   track = t; saveAll();
-  const pa = document.getElementById('p-a'), pb = document.getElementById('p-b');
-  if (pa) pa.classList.toggle('active', t === 'a');
-  if (pb) pb.classList.toggle('active', t === 'b');
   if (activePage === 'lesson') renderLesson();
 }
 
 function openChapter(id, step = 0) {
+  started = true; safeSet("c_sc_started",true);
   curCh = Math.max(0, Math.min(CHAPTERS.length - 1, id));
-  curStep = step; editPromptMode = false;
+  curStep = step; editPromptMode = customPrompts[curCh] !== undefined && safeGet('c_sc_draft_'+curCh,true);
   lastPos = { ch: curCh, step: curStep }; saveAll();
   goPage('lesson');
 }
@@ -1555,6 +1643,19 @@ function continueLearning() {
 /* =========================================================
    LESSON PLAYER (3 STEPS + SANDBOXES + LIVE DIAGNOSTIC)
    ========================================================= */
+// Update only the calculated fields so pointer capture survives a drag.
+function refreshEstimate(slider) {
+  const sample = document.createElement('template');
+  sample.innerHTML = renderSandboxHtml(curCh);
+  const panel = slider.closest('.panel');
+  const selector = '.kpi-grid, #pitch, strong:has(+ input[type=range])';
+  const values = sample.content.querySelectorAll(selector);
+  panel.querySelectorAll(selector).forEach((el,i)=>el.replaceWith(values[i]));
+  if(curCh===4){
+    const button=panel.querySelector('.lab-pill');
+    button.replaceWith(sample.content.querySelector('.lab-pill'));
+  }
+}
 function renderSandboxHtml(id) {
   if (id === 0) {
     const d = {
@@ -1641,7 +1742,7 @@ function renderSandboxHtml(id) {
       </div>`;
   }
   if (id === 4) {
-    const prob = lab5Workflow ? 94 : Math.round(Math.pow(0.85, lab5Steps) * 100);
+    const prob = lab5Workflow ? Math.round(0.98 ** 3 * 100) : Math.round(Math.pow(0.85, lab5Steps) * 100);
     const txt = lab5Masked
       ? '今天和<span class="redact-chip">[甲方A]</span>的<span class="redact-chip">[联系人A]</span>（手机 <span class="redact-chip">[已脱敏]</span>）沟通，对方希望就 <span class="redact-chip">[核心底价已隐藏]</span> 再协商。'
       : '今天和<span class="danger-chip">华盛科技</span>的<span class="danger-chip">张伟</span>（手机 <span class="danger-chip">13800138000</span>）沟通，对方希望就 <span class="danger-chip">28.5万元底价</span> 再协商。';
@@ -1649,16 +1750,16 @@ function renderSandboxHtml(id) {
       <div class="lab-pills">
         <span class="mono" style="font-size:12px;padding:6px 12px;border:1px solid var(--border-strong);background:var(--bg-2);display:inline-flex;align-items:center;gap:8px;">
           串联步数 <strong style="color:var(--accent);">${lab5Steps}</strong>
-          <input type="range" min="1" max="6" value="${lab5Steps}" oninput="lab5Steps=Number(this.value);lab5Workflow=false;renderLesson()" style="accent-color:var(--accent);">
+          <input type="range" min="1" max="6" value="${lab5Steps}" oninput="lab5Steps=Number(this.value);lab5Workflow=false;refreshEstimate(this)" style="accent-color:var(--accent);">
         </span>
         <button class="lab-pill ${lab5Workflow?'ok':''}" onclick="lab5Workflow=!lab5Workflow;renderLesson()">${lab5Workflow?'已拆成 3 节点流水线':'拆成 3 节点工作流'}</button>
         <button class="lab-pill ${lab5Masked?'ok':''}" onclick="lab5Masked=!lab5Masked;renderLesson()">${lab5Masked?'Ctrl+H 脱敏完成 ✓':'一键 10 秒脱敏'}</button>
       </div>
       <div class="sim-box">
         <div class="kpi-grid" style="margin-top:0;margin-bottom:12px;">
-          <div class="kpi"><div class="kpi-k">理论全对概率</div><div class="kpi-v mono" style="color:${prob>=85?'var(--emerald)':'var(--rose)'}">${prob}%</div></div>
+          <div class="kpi"><div class="kpi-k">全对概率（独立步骤假设）</div><div class="kpi-v mono" style="color:${prob>=85?'var(--emerald)':'var(--rose)'}">${prob}%</div></div>
           <div class="kpi"><div class="kpi-k">当前架构</div><div class="kpi-v" style="font-size:13.5px;">${lab5Workflow?'3 节点流水线':'单提示词 '+lab5Steps+' 步'}</div></div>
-          <div class="kpi"><div class="kpi-k">数据安全闸门</div><div class="kpi-v" style="font-size:13.5px;color:${lab5Masked?'var(--emerald)':'var(--rose)'}">${lab5Masked?'安全 · 可上传':'高危 · 含敏感词'}</div></div>
+          <div class="kpi"><div class="kpi-k">数据安全闸门</div><div class="kpi-v" style="font-size:13.5px;color:${lab5Masked?'var(--emerald)':'var(--rose)'}">${lab5Masked?'已替换示例字段，仍需复核':'高危 · 含敏感词'}</div></div>
         </div>
         <div style="padding:12px 14px;background:var(--surface);border:1px solid ${lab5Masked?'var(--emerald-border)':'var(--rose-border)'};font-size:13.5px;line-height:1.7;">${txt}</div>
       </div>`;
@@ -1675,22 +1776,22 @@ function renderSandboxHtml(id) {
       </div>
       <div class="sim-box">
         <div class="cmp-grid" style="margin-bottom:12px;">
-          <div style="font-size:12.5px;">单套报价：<strong class="mono" style="color:var(--accent);">¥${lab6Price.toLocaleString()}</strong><input type="range" min="500" max="15000" step="500" value="${lab6Price}" oninput="lab6Price=Number(this.value);renderLesson()" style="width:100%;margin-top:4px;accent-color:var(--accent);"></div>
-          <div style="font-size:12.5px;">月交付单量：<strong class="mono" style="color:var(--emerald);">${lab6Orders} 单/月</strong><input type="range" min="1" max="10" value="${lab6Orders}" oninput="lab6Orders=Number(this.value);renderLesson()" style="width:100%;margin-top:4px;accent-color:var(--emerald);"></div>
-          <div style="font-size:12.5px;">传统耗时：<strong class="mono">${lab6TradHrs}h/单</strong><input type="range" min="4" max="40" step="2" value="${lab6TradHrs}" oninput="lab6TradHrs=Number(this.value);renderLesson()" style="width:100%;margin-top:4px;"></div>
-          <div style="font-size:12.5px;">AI 耗时：<strong class="mono" style="color:#3B82F6;">${lab6AiHrs}h/单</strong><input type="range" min="1" max="10" value="${lab6AiHrs}" oninput="lab6AiHrs=Number(this.value);renderLesson()" style="width:100%;margin-top:4px;"></div>
+          <div style="font-size:12.5px;">单套报价：<strong class="mono" style="color:var(--accent);">¥${lab6Price.toLocaleString()}</strong><input type="range" min="500" max="15000" step="10" value="${lab6Price}" oninput="lab6Price=Number(this.value);refreshEstimate(this)" style="width:100%;margin-top:4px;accent-color:var(--accent);"></div>
+          <div style="font-size:12.5px;">月交付单量：<strong class="mono" style="color:var(--emerald);">${lab6Orders} 单/月</strong><input type="range" min="1" max="10" value="${lab6Orders}" oninput="lab6Orders=Number(this.value);refreshEstimate(this)" style="width:100%;margin-top:4px;accent-color:var(--emerald);"></div>
+          <div style="font-size:12.5px;">传统耗时：<strong class="mono">${lab6TradHrs}h/单</strong><input type="range" min="4" max="40" step="2" value="${lab6TradHrs}" oninput="lab6TradHrs=Number(this.value);refreshEstimate(this)" style="width:100%;margin-top:4px;"></div>
+          <div style="font-size:12.5px;">AI 耗时：<strong class="mono" style="color:#3B82F6;">${lab6AiHrs}h/单</strong><input type="range" min="1" max="10" value="${lab6AiHrs}" oninput="lab6AiHrs=Number(this.value);refreshEstimate(this)" style="width:100%;margin-top:4px;"></div>
         </div>
         <div class="kpi-grid" style="margin-top:0;margin-bottom:12px;">
-          <div class="kpi"><div class="kpi-k">测算月增收</div><div class="kpi-v mono" style="color:var(--emerald);">¥${monthly.toLocaleString()}</div></div>
+          <div class="kpi"><div class="kpi-k">月营收估算（未扣成本）</div><div class="kpi-v mono" style="color:var(--emerald);">¥${monthly.toLocaleString()}</div></div>
           <div class="kpi"><div class="kpi-k">时薪跃迁</div><div class="kpi-v mono" style="font-size:14.5px;color:var(--accent);">¥${tradHourly} → ¥${aiHourly}/h</div></div>
           <div class="kpi"><div class="kpi-k">效率放大</div><div class="kpi-v mono" style="color:#3B82F6;">${mult}x</div></div>
         </div>
         <div style="padding:12px 14px;background:var(--surface);border:1px solid var(--border);font-size:13px;line-height:1.68;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
             <strong style="color:var(--emerald);font-size:12px;">可直接发送的微信邀约话术</strong>
-            <button class="btn sm emerald" onclick="copyText(${JSON.stringify(pitch)}, '已复制邀约话术')">复制话术</button>
+            <button class="btn sm emerald" onclick="copyText(document.getElementById('pitch').textContent, '已复制邀约话术')">复制话术</button>
           </div>
-          “${pitch}”
+          “<span id="pitch">${pitch}</span>”
         </div>
       </div>`;
   }
@@ -1698,19 +1799,19 @@ function renderSandboxHtml(id) {
 }
 
 function getEffectivePrompt(c, hl = false) {
-  if (customPrompts[c.id]) return customPrompts[c.id];
+  if (customPrompts[c.id] !== undefined && safeGet('c_sc_draft_'+c.id,true)) return hl ? escapeText(customPrompts[c.id]) : customPrompts[c.id];
   let txt = c.promptTpl;
   const sv = varState[c.id] || {};
   c.vars.forEach(v => {
     const val = (sv[v.key] !== undefined && sv[v.key] !== '') ? sv[v.key] : v.val;
     const esc = val.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    txt = txt.replaceAll(`{${v.key}}`, hl ? `<span class="hl-var">${esc}</span>` : val);
+    txt = txt.replaceAll(`{${v.key}}`, () => hl ? `<span class="hl-var">${esc}</span>` : val);
   });
   return txt;
 }
 
 function updateVar(key, val) {
-  delete customPrompts[curCh];
+  safeSet("c_sc_draft_"+curCh, false);
   if (!varState[curCh]) varState[curCh] = {};
   varState[curCh][key] = val; saveAll();
   const c = CHAPTERS[curCh], el = document.getElementById('live-prompt');
@@ -1723,15 +1824,17 @@ function onCustomPromptInput(val) { customPrompts[curCh] = val; saveAll(); updat
 function updateDiagUI(plainTxt) {
   const diag = diagnosePrompt(plainTxt), el = document.getElementById('diag-bar');
   if (!el) return;
+  const tips = ['明确谁在执行任务，例如“你是项目经理”。','补充业务背景、已知事实和可用材料。','指定输出格式、长度和必填字段。','写明缺失信息如何处理，例如“未提及的日期标为待确认”。'];
+  document.getElementById('diag-tip').textContent = tips[diag.checks.findIndex(x=>!x)] || '四项关键词已覆盖。请用示例材料试跑，核对输出中的数字、日期与来源。';
   el.innerHTML = `
     <div style="display:flex;gap:6px;flex-wrap:wrap;">${diag.checks.map(x => `<span class="diag-chip ${x.hit?'hit':''}">${x.hit?'✓':'○'} ${x.label}</span>`).join('')}</div>
-    <div class="mono" style="font-size:12px;font-weight:700;color:${diag.score>=75?'var(--emerald)':'var(--accent)'};">结构评分 ${diag.score}/100</div>`;
+    <div class="mono" style="font-size:12px;font-weight:700;color:${diag.score>=75?'var(--emerald)':'var(--accent)'};">关键词覆盖 ${diag.score}/100</div>`;
 }
 
 function switchLessonStep(step) {
-  if (step > curStep) markStep(curCh, curStep);
+  if (step === curStep + 1) markStep(curCh, curStep);
   curStep = step; lastPos = { ch: curCh, step: curStep }; saveAll();
-  renderLesson(); updateHeaderUI(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  recordPage(); renderLesson(); updateHeaderUI(); window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function renderLesson() {
@@ -1768,7 +1871,7 @@ function renderLesson() {
         </div>
         <div style="margin-top:12px;padding:11px 14px;background:var(--accent-soft);border:1px solid var(--accent-border);font-size:13px;"><strong style="color:var(--accent);">AI 能力边界：</strong>${c.boundary}</div>
       </div>
-      <div class="panel"><h2>02 · 交互式原理实验</h2><p class="panel-sub">动手操作下方控件，30 秒验证底层机制。</p>${renderSandboxHtml(curCh)}</div>
+      <div class="panel"><h2>02 · 交互式原理实验</h2><p class="panel-sub">动手操作下方控件，观察不同设置下的模拟结果。</p>${renderSandboxHtml(curCh)}</div>
       <div class="panel">
         <h2>03 · ${c.framework.title}</h2>
         <p class="panel-sub">将本章底层机制沉淀为可直接复用的标准化操作步骤：</p>
@@ -1798,7 +1901,7 @@ function renderLesson() {
         <button class="btn accent" onclick="switchLessonStep(1)">原理与方法论已掌握，进入真机实操 →</button>
       </div>`;
   } else if (curStep === 1) {
-    const plain = getEffectivePrompt(c, false), diag = diagnosePrompt(plain);
+    const plain = getEffectivePrompt(c, false);
     bodyHtml = `
       <div class="panel">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
@@ -1826,18 +1929,16 @@ function renderLesson() {
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px;flex-wrap:wrap;">
           <span class="mono" style="font-size:11.5px;color:var(--muted);">STEP 02 · 定制提示词（支持自由编辑与四维诊断）</span>
           <div style="display:flex;gap:8px;">
-            <button class="btn sm" onclick="editPromptMode=!editPromptMode;renderLesson()">${editPromptMode?'切回变量模式':'自由编辑提示词'}</button>
+            <button class="btn sm" onclick="editPromptMode=!editPromptMode;safeSet('c_sc_draft_'+curCh,editPromptMode);renderLesson()">${editPromptMode?'使用模板（保留草稿）':customPrompts[curCh]!==undefined?'继续编辑草稿':'自由编辑提示词'}</button>
             <button class="btn sm accent" onclick="copyText(getEffectivePrompt(CHAPTERS[${curCh}], false), '已复制提示词')">一键复制提示词</button>
           </div>
         </div>
         ${!editPromptMode ? `
           <div class="var-grid">${c.vars.map(v => `<div class="var-field"><label>${v.label}</label><input class="var-input" value="${(sv[v.key]!==undefined?sv[v.key]:v.val).replace(/"/g,'&quot;')}" oninput="updateVar('${v.key}', this.value)"></div>`).join('')}</div>
           <div class="prompt-code" id="live-prompt">${getEffectivePrompt(c, true)}</div>`
-          : `<textarea class="prompt-editor" oninput="onCustomPromptInput(this.value)">${plain.replace(/</g,'&lt;')}</textarea>`}
-        <div class="diag-bar" id="diag-bar">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">${diag.checks.map(x => `<span class="diag-chip ${x.hit?'hit':''}">${x.hit?'✓':'○'} ${x.label}</span>`).join('')}</div>
-          <div class="mono" style="font-size:12px;font-weight:700;color:${diag.score>=75?'var(--emerald)':'var(--accent)'};">结构评分 ${diag.score}/100</div>
-        </div>
+          : `<textarea class="prompt-editor" oninput="onCustomPromptInput(this.value)">${escapeText(plain)}</textarea>`}
+        <div class="diag-bar" id="diag-bar"></div>
+        <p id="diag-tip" aria-live="polite"></p>
       </div>
       <div style="display:flex;justify-content:space-between;margin-top:20px;">
         <button class="btn" onclick="switchLessonStep(0)">← 回看原理</button>
@@ -1851,8 +1952,8 @@ function renderLesson() {
         ${c.quizzes.map((qz, qi) => {
           const picked = qAns[qi], right = picked === qz.ans;
           return `<div class="quiz-block"><div style="font-weight:700;font-size:14px;margin-bottom:10px;">${qz.q}</div>
-            ${qz.opts.map((opt, oi) => `<div class="quiz-opt ${picked===oi?(oi===qz.ans?'correct':'wrong'):''}" onclick="pickQuiz(${c.id},${qi},${oi})"><strong class="mono" style="color:var(--accent);">${String.fromCharCode(65+oi)}.</strong><span>${opt}</span></div>`).join('')}
-            ${picked!==undefined?`<div style="padding:9px 12px;font-size:12.5px;margin-top:6px;background:${right?'var(--emerald-soft)':'var(--rose-soft)'};color:${right?'var(--emerald)':'var(--rose)'};">${right?qz.exp:'再结合本章核心原理想一想！'}</div>`:''}
+            ${qz.opts.map((opt, oi) => `<button class="quiz-opt ${picked===oi?(oi===qz.ans?'correct':'wrong'):''}" onclick="pickQuiz(${c.id},${qi},${oi})"><strong class="mono" style="color:var(--accent);">${String.fromCharCode(65+oi)}.</strong><span>${opt}</span></button>`).join('')}
+            ${picked!=null?`<div style="padding:9px 12px;font-size:12.5px;margin-top:6px;background:${right?'var(--emerald-soft)':'var(--rose-soft)'};color:${right?'var(--emerald)':'var(--rose)'};">${right?qz.exp:'再结合本章核心原理想一想！'}</div>`:''}
           </div>`;
         }).join('')}
       </div>
@@ -1860,9 +1961,9 @@ function renderLesson() {
         <h2>02 · 实操自检并领取「${c.badgeName}」勋章</h2>
         <p class="panel-sub">勾选 3 项自检清单，实操笔记实时保存于本地：</p>
         ${c.checks.map((ck, ci) => `<label class="chk-row ${chks[ci]?'checked':''}"><input type="checkbox" ${chks[ci]?'checked':''} onchange="toggleCheck(${c.id},${ci},this.checked)"><span>${ck}</span></label>`).join('')}
-        <textarea class="note-area" id="verify-note" oninput="notes[${c.id}]=this.value;saveAll();" placeholder="记录你跑出的真实结果或收获（实时自动保存）...">${(notes[c.id]||'').replace(/</g,'&lt;')}</textarea>
+        <textarea class="note-area" id="verify-note" oninput="notes[${c.id}]=this.value;saveAll();" placeholder="记录你跑出的真实结果或收获（实时自动保存）...">${escapeText(notes[c.id]||'')}</textarea>
         <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span class="mono" style="font-size:12px;color:var(--muted);">验证条件：2 题全对 + 3 项自检</span>
+          <span class="mono" style="font-size:12px;color:var(--muted);">答对 ${c.quizzes.filter((q,i)=>qAns[i]===q.ans).length}/2 题 · 已自检 ${chks.filter(Boolean).length}/3 项</span>
           <button class="btn emerald" onclick="completeChapter(${c.id})">${isDone?'更新记录并查看勋章':'提交验证 · 领取本章勋章'}</button>
         </div>
       </div>
@@ -1887,10 +1988,13 @@ function renderLesson() {
       <button class="step-tab ${curStep===2?'active':''}" onclick="switchLessonStep(2)"><div class="step-kicker mono"><span>STEP 03</span><span>${isDone?'✓':''}</span></div><div class="step-name">验成果 · 领勋章</div><div class="step-sub">${isDone?'已获「'+c.badgeName+'」':'2 题测验 + 3 项自检'}</div></button>
     </div>
     ${bodyHtml}`;
+  if(curStep===1) updateDiagUI(getEffectivePrompt(c));
 }
 
-function pickQuiz(chId, qi, oi) { if (!quizState[chId]) quizState[chId] = []; quizState[chId][qi] = oi; saveAll(); renderLesson(); }
-function toggleCheck(chId, ci, val) { if (!checkState[chId]) checkState[chId] = CHAPTERS[chId].checks.map(() => false); checkState[chId][ci] = val; saveAll(); renderLesson(); }
+function pickQuiz(chId, qi, oi) { if (!quizState[chId]) quizState[chId] = []; quizState[chId][qi] = oi; saveAll(); renderLesson();
+  document.querySelectorAll('.quiz-block')[qi].querySelectorAll('.quiz-opt')[oi].focus({preventScroll:true}); }
+function toggleCheck(chId, ci, val) { if (!checkState[chId]) checkState[chId] = CHAPTERS[chId].checks.map(() => false); checkState[chId][ci] = val; saveAll(); renderLesson();
+  document.querySelectorAll('.chk-row input')[ci].focus({preventScroll:true}); }
 
 function completeChapter(chId) {
   const c = CHAPTERS[chId], qAns = quizState[chId] || [], chks = checkState[chId] || [];
@@ -1902,8 +2006,9 @@ function completeChapter(chId) {
   if (el) notes[chId] = el.value.trim();
   stepDone[chId] = [true, true, true];
   unlocked[chId] = new Date().toLocaleDateString('zh-CN');
-  if (chId < CHAPTERS.length - 1) lastPos = { ch: chId + 1, step: 0 };
-  saveAll(); updateHeaderUI(); playChime();
+  const next = [...CHAPTERS.slice(chId+1), ...CHAPTERS.slice(0,chId)].find(item=>!unlocked[item.id]);
+  if(next) lastPos = { ch: next.id, step: Math.max(0,(stepDone[next.id]||[]).findIndex(x=>!x)) };
+  saveAll(); renderLesson(); updateHeaderUI(); playChime();
   document.getElementById('celebrate-content').innerHTML = `
     ${getMedallionSvg(c.id, true)}
     <div class="mono" style="font-size:11px;color:var(--emerald);font-weight:700;letter-spacing:0.1em;">BADGE UNLOCKED</div>
@@ -1915,7 +2020,7 @@ function completeChapter(chId) {
     </div>
     <div style="display:flex;gap:8px;justify-content:center;">
       <button class="btn" onclick="closeCelebrate();goPage('badges')">查看勋章与证书</button>
-      ${c.id < CHAPTERS.length - 1 ? `<button class="btn accent" onclick="closeCelebrate();openChapter(${c.id+1},0)">继续下一章 →</button>` : `<button class="btn accent" onclick="closeCelebrate();goPage('badges')">下载结业证书 →</button>`}
+      ${next ? `<button class="btn accent" onclick="closeCelebrate();continueLearning()">继续第 ${next.id+1} 章 →</button>` : `<button class="btn accent" onclick="closeCelebrate();goPage('badges')">下载结业证书 →</button>`}
     </div>`;
   document.getElementById('celebrate-modal').classList.add('open');
 }
@@ -1934,12 +2039,13 @@ function buildRadarSvg() {
 }
 
 function renderBadges() {
+  document.querySelector('[onclick="downloadCertificatePng()"]').textContent = getTotalProgress().pct===100 ? "下载结业证书 (.png)" : "结业证书 · 完成六章后解锁";
   document.getElementById('reset-wrap').innerHTML = `<button class="btn" onclick="armReset()">重置进度</button>`;
   const cnt = Object.keys(unlocked).filter(k => unlocked[k]).length, prog = getTotalProgress();
   document.getElementById('profile-banner').innerHTML = `
     <div>
       <div class="mono" style="font-size:11px;color:var(--accent);font-weight:700;">VERIFIED LEARNER</div>
-      <h2 style="font-size:24px;font-weight:800;margin:6px 0;">${profile.name} <span style="font-size:14px;color:var(--muted);font-weight:500;">· ${profile.role}</span></h2>
+      <h2 style="font-size:24px;font-weight:800;margin:6px 0;">${escapeText(profile.name)} <span style="font-size:14px;color:var(--muted);font-weight:500;">· ${escapeText(profile.role)}</span></h2>
       <p style="font-size:13.5px;color:var(--ink-2);">总学习进度 <strong class="mono" style="color:var(--emerald);">${prog.pct}%</strong> · 已点亮 <strong class="mono" style="color:var(--accent);">${cnt} / 6</strong> 枚能力勋章</p>
     </div>
     <div>${buildRadarSvg()}</div>`;
@@ -1956,6 +2062,7 @@ function renderBadges() {
 }
 
 function downloadCertificatePng() {
+  if(getTotalProgress().pct < 100) return toast('完成全部六章验证后即可下载结业证书');
   const doneList = CHAPTERS.filter(c => unlocked[c.id]);
   const cv = document.createElement('canvas'); cv.width = 1400; cv.height = 940;
   const ctx = cv.getContext('2d');
@@ -1963,17 +2070,17 @@ function downloadCertificatePng() {
   ctx.strokeStyle = '#E85D2A'; ctx.lineWidth = 4; ctx.strokeRect(42, 42, 1316, 856);
   ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1; ctx.strokeRect(58, 58, 1284, 824);
   ctx.fillStyle = '#E85D2A'; ctx.font = 'bold 20px monospace'; ctx.textAlign = 'center';
-  ctx.fillText('AI · SCENE  |  VERIFIED PRACTICAL CERTIFICATE', 700, 135);
+  ctx.fillText('AI · SCENE  |  COURSE COMPLETION', 700, 135);
   ctx.fillStyle = '#F4F4F5'; ctx.font = 'bold 50px sans-serif';
-  ctx.fillText('AI 实战学院 结业能力认证', 700, 215);
+  ctx.fillText('AI 与智能体实战手册 · 结业证书', 700, 215);
   ctx.fillStyle = '#A1A1AA'; ctx.font = '24px sans-serif'; ctx.fillText('授予学员', 700, 290);
-  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 54px sans-serif'; ctx.fillText(`${profile.name}（${profile.role}）`, 700, 368);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 54px sans-serif'; ctx.fillText(`${profile.name}（${profile.role}）`, 700, 368, 1150);
   ctx.fillStyle = '#B4B4BC'; ctx.font = '22px sans-serif';
   ctx.fillText(`已完成 ${doneList.length} / 6 章「原理沙盒 + 真机实操 + 场景验证」闭环训练`, 700, 440);
   ctx.fillStyle = '#16161B'; ctx.fillRect(140, 495, 1120, 210);
   ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.strokeRect(140, 495, 1120, 210);
   ctx.fillStyle = '#10B981'; ctx.font = 'bold 24px sans-serif';
-  ctx.fillText(doneList.length ? doneList.map(c => `【${c.badgeName}】`).join('   ') : '（学习进行中 · 通关后自动点亮专属勋章）', 700, 610);
+  ctx.fillText(doneList.length ? doneList.map(c => `【${c.badgeName}】`).join('   ') : '（学习进行中 · 通关后自动点亮专属勋章）', 700, 610, 1060);
   ctx.fillStyle = '#71717A'; ctx.font = '18px monospace';
   ctx.fillText(`ISSUED: ${new Date().toLocaleDateString('zh-CN')}   |   PROGRESS: ${getTotalProgress().pct}%   |   AI · SCENE`, 700, 820);
   try { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = `AI_SCENE_结业证书_${profile.name}.png`; document.body.appendChild(a); a.click(); document.body.removeChild(a); toast('已下载高清结业证书 (.png)'); }
@@ -1996,20 +2103,21 @@ function openProfileModal() { document.getElementById('inp-uname').value = profi
 function closeProfileModal() { document.getElementById('profile-modal').classList.remove('open'); }
 function saveProfile() { profile.name = document.getElementById('inp-uname').value.trim()||'学习者'; profile.role = document.getElementById('inp-urole').value.trim()||'职场提效实践者'; saveAll(); closeProfileModal(); if (activePage==='badges') renderBadges(); toast('学员档案已更新'); }
 function armReset() { document.getElementById('reset-wrap').innerHTML = `<button class="btn sm" style="border-color:var(--rose);color:var(--rose);" onclick="confirmReset()">确认清空</button><button class="btn sm" onclick="renderBadges()">取消</button>`; }
-function confirmReset() { stepDone={}; unlocked={}; notes={}; varState={}; customPrompts={}; checkState={}; quizState={}; lastPos={ch:0,step:0}; saveAll(); updateHeaderUI(); renderBadges(); toast('已重置全部进度'); }
+function confirmReset() { started=false; safeSet("c_sc_started",false); stepDone={}; unlocked={}; notes={}; varState={}; customPrompts={}; checkState={}; quizState={}; lastPos={ch:0,step:0}; saveAll(); updateHeaderUI(); renderBadges(); toast('已重置全部进度'); }
 
 function openCmd() { document.getElementById('cmd-modal').classList.add('open'); const i = document.getElementById('cmd-input'); i.value = ''; renderCmdList(''); setTimeout(()=>i.focus(), 30); }
 function closeCmd() { document.getElementById('cmd-modal').classList.remove('open'); }
 function renderCmdList(q) {
+  cmdIndex = 0;
   const kw = q.trim().toLowerCase();
   const list = [
-    ...CHAPTERS.map(c => ({ lbl: `${c.idx} ${c.title}`, tag: 'CHAPTER', act: () => openChapter(c.id, 0) })),
+    ...CHAPTERS.map(c => ({ lbl: `${c.idx} ${c.title}`, tag: '章节', extra: [c.summary,c.toolLabel,c.project,c.badgeKnowledge,notes[c.id]].join(' '), act: () => openChapter(c.id, 0) })),
     ...INTENTS.map(it => ({ lbl: `意图：${it.name} — ${it.sub}`, tag: 'INTENT', act: () => openChapter(it.ch, it.step) })),
     { lbl: '查看我的勋章与结业证书', tag: 'BADGES', act: () => goPage('badges') },
     { lbl: '切换暗色电影感 / 浅色画廊模式', tag: 'THEME', act: () => toggleTheme() }
-  ].filter(x => !kw || x.lbl.toLowerCase().includes(kw) || x.tag.toLowerCase().includes(kw));
+  ].filter(x => !kw || (x.extra||'').toLowerCase().includes(kw) || x.lbl.toLowerCase().includes(kw) || x.tag.toLowerCase().includes(kw));
   window._cmdAct = list;
-  document.getElementById('cmd-list').innerHTML = list.map((x, i) => `<div class="cmd-item" onclick="window._cmdAct[${i}].act();closeCmd();"><span>${x.lbl}</span><span class="mono" style="font-size:10.5px;color:var(--accent);">${x.tag}</span></div>`).join('') || '<div style="padding:16px;text-align:center;color:var(--muted);">无匹配结果</div>';
+  document.getElementById('cmd-list').innerHTML = list.map((x, i) => `<div class="cmd-item ${i===0?'selected':''}" onclick="window._cmdAct[${i}].act();closeCmd();"><span>${x.lbl}</span><span class="mono" style="font-size:10.5px;color:var(--accent);">${x.tag}</span></div>`).join('') || '<div style="padding:16px;text-align:center;color:var(--muted);">无匹配结果</div>';
 }
 
 function openLightbox(src) { document.getElementById('lightbox-img').src = src; document.getElementById('lightbox').classList.add('open'); }
@@ -2017,22 +2125,19 @@ function closeLightbox() { document.getElementById('lightbox').classList.remove(
 
 const SUN = '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
 const MOON = '<svg class="icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-function applyTheme(t) { document.documentElement.setAttribute('data-theme', t); document.getElementById('btn-theme').innerHTML = t === 'dark' ? SUN : MOON; }
+function applyTheme(t) { document.documentElement.setAttribute('data-theme', t); document.getElementById('btn-theme').innerHTML = t === 'dark' ? SUN : MOON; drawTerrain(); }
 function toggleTheme() { const n = (document.documentElement.getAttribute('data-theme')||'dark')==='dark'?'light':'dark'; safeSet('c_sc_theme', n); applyTheme(n); }
 
 document.addEventListener('keydown', e => {
+  if (document.getElementById('preview').open) return;
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); return; }
   if (e.key === 'Escape') { closeCmd(); closeProfileModal(); closeCelebrate(); closeLightbox(); }
 });
 
 /* INIT */
-applyTheme(safeGet('c_sc_theme', 'dark'));
-setTrack(track);
+applyTheme(safeGet('c_sc_theme', 'light'));
 renderVp();
-renderStageGrid('home-stage-grid');
-renderSwatchCards('home-swatch-grid');
-renderIntents();
-updateHeaderUI();
+restorePage();
 </script>
 </body>
 </html>
