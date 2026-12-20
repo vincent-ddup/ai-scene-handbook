@@ -1,0 +1,26 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "ai-0to1.vercel.app"
+        }
+      ],
+      "destination": "https://ai-scene-handbook.vercel.app/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "ai-scene-handbook-xi.vercel.app"
+        }
+      ],
+      "destination": "https://ai-scene-handbook.vercel.app/:path*",
+      "permanent": false
+    }
+  ]
+}
